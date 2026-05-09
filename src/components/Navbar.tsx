@@ -7,9 +7,8 @@ import { useStore } from '../store/useStore';
 
 export default function Navbar() {
   const pathname = usePathname();
-  const getCartCount = useStore((s) => s.getCartCount);
+  const cartCount = useStore((s) => s.cart.reduce((sum, item) => sum + item.quantity, 0));
   const isAuthenticated = useStore((s) => s.isAuthenticated);
-  const cartCount = getCartCount();
 
   const links = [
     { href: '/', icon: Home, label: 'Inicio' },
